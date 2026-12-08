@@ -1,0 +1,29 @@
+{
+  "service": "shutterstock",
+  "checked": "2026-11-25",
+  "sources": [
+    "https://submit.shutterstock.com/help/en/articles/10594702-description-and-keyword-best-practices",
+    "https://submit.shutterstock.com/help/en/articles/10617427-content-publishing-standards-contextual-metadata",
+    "https://submit.shutterstock.com/help/en/articles/10617411-content-publishing-standards-legal-documentation"
+  ],
+  "limits": {
+    "keywords_min": 7,
+    "keywords_max": 50,
+    "title_max_chars": 200,
+    "_unverified": [
+      "title_max_chars: 200 is the commonly cited limit, not confirmed on the help pages read",
+      "keywords 7-50 was confirmed for illustrations; assumed the same for photos"
+    ]
+  },
+  "editorial_allowed": true,
+  "rules": [
+    "Description is one factual English sentence about what is shown; no opinions, no sales language.",
+    "Keywords in English (scientific Latin names and place names are fine); no repeated, irrelevant or spam keywords.",
+    "Metadata must match what is actually depicted.",
+    "Commercial use: every recognisable person needs a signed model release; minors need a release naming and signed by a parent or guardian.",
+    "Commercial use: no visible logos, brand names, trademarks or protected artwork.",
+    "Editorial use: allowed without releases, but the description must follow 'City, Country - Month Day, Year: factual description' and may not contain the contributor's opinions.",
+    "The photo is submitted without any generative-AI editing (decided 2026-11-25: stock stays AI-free)."
+  ],
+  "generative_edits_allowed": false
+}

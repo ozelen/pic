@@ -1,0 +1,13 @@
+{
+  "_about": "Your own tag rules, applied to every service before its own limits. Edit freely.",
+  "lowercase": true,
+  "banned_keywords": [],
+  "banned_substrings": [],
+  "always_add": [],
+  "rules": [
+    "Never use personal names, family names or nicknames of the people shown.",
+    "Never include a home address, school, or other detail that locates a private person.",
+    "Prefer concrete subject keywords first, then setting, then concepts and mood.",
+    "Use singular nouns unless the plural is the natural search term."
+  ]
+}

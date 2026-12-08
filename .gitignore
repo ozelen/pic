@@ -1,0 +1,9 @@
+.env
+data/
+.DS_Store
+__pycache__/
+# built from the .swift files
+/develop
+/develop.new
+/stage1
+/tag

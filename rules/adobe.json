@@ -1,0 +1,30 @@
+{
+  "service": "adobe",
+  "checked": "2026-11-25",
+  "sources": [
+    "https://helpx.adobe.com/stock/contributor/help/titles-and-keyword",
+    "https://helpx.adobe.com/stock/contributor/content-policies-guidelines/model-property-releases/model-release-requirements.html"
+  ],
+  "limits": {
+    "keywords_min": 5,
+    "keywords_max": 49,
+    "title_max_chars": 70,
+    "_unverified": [
+      "keywords_min: no minimum found, 5 is a working floor",
+      "title_max_chars: 70 is Adobe's recommendation; the hard limit was not confirmed"
+    ]
+  },
+  "editorial_allowed": false,
+  "_editorial_note": "Unverified assumption: Adobe Stock takes only 'illustrative editorial' (no recognisable people), so a photo with unreleased people is treated as not submittable here.",
+  "rules": [
+    "Title is short and descriptive, ideally under 70 characters.",
+    "Up to 49 keywords ordered by importance; the first 10 carry the most search weight.",
+    "Each keyword once; one concept per keyword, do not combine concepts.",
+    "Title and keywords in a single language (English).",
+    "No trademarked or brand names, no camera specifications, no content-type words (photo, image, video) in title or keywords.",
+    "Every recognisable person needs a signed model release; for minors a parent or legal guardian signs.",
+    "No visible logos, trademarks or third-party intellectual property.",
+    "The photo is submitted without any generative-AI editing (decided 2026-11-25: stock stays AI-free)."
+  ],
+  "generative_edits_allowed": false
+}
