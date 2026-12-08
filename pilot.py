@@ -940,10 +940,17 @@ def daily(db, limit, send):
 
 def result(db, service, name, state, note):
     """What the agency did with a file: accepted | rejected (the two answers review.py knows), with the agency's own words.
-    ponytail: the words go to agency_note, not to feedback, so they do not steer the prompts until someone has sorted them."""
+    A rejection also becomes a lesson for this agency's judge (feedback, source = service), with the photo's title as the example.
+    ponytail: "AI generated" is skipped by name, the one known false flag on a real photo; a per-lesson off switch if more kinds turn up."""
     if state not in ("accepted", "rejected"): sys.exit("result <file> accepted|rejected [the agency's reason]")
-    n = db.execute("UPDATE decisions SET agency_status = ?, agency_note = ? WHERE service = ? AND hash IN (SELECT hash FROM edits WHERE raw LIKE ?)",
-                   (state, note, service, os.path.splitext(name)[0] + ".%")).rowcount
+    hashes = [h for h, in db.execute("SELECT hash FROM edits WHERE raw LIKE ?", (os.path.splitext(name)[0] + ".%",))]
+    n = 0
+    for h in hashes:
+        n += db.execute("UPDATE decisions SET agency_status = ?, agency_note = ? WHERE service = ? AND hash = ?", (state, note, service, h)).rowcount
+        db.execute("DELETE FROM feedback WHERE hash = ? AND source = ?", (h, service))   # the daily task reports the same result more than once
+        if state == "rejected" and note and "ai generated" not in note.lower():
+            title = (db.execute("SELECT json_extract(json, '$.title') FROM descriptions WHERE hash = ?", (h,)).fetchone() or [""])[0]
+            db.execute("INSERT INTO feedback(hash, source, text) VALUES(?, ?, ?)", (h, service, f"{note}: {title}"))
     db.commit()
     print(name, state if n else "NOT FOUND")
 
@@ -1013,6 +1020,11 @@ def demo():
     assert DATELINE.match("Moab, United States - April 23, 2023: An SUV on a dirt road") and not DATELINE.match("A young girl smiling: close-up")
     db.execute("INSERT INTO files VALUES('e','2021-07-03 13:12:56')")
     assert real_date(db, "e", "Carpathians, Ukraine - October 14, 2023: A car") == "Carpathians, Ukraine - July 3, 2021: A car" and real_date(db, "e", "A car") == "A car"
+    db.executescript("CREATE TABLE edits(hash, raw); CREATE TABLE decisions(hash, service, agency_status, agency_note); CREATE TABLE descriptions(hash, json);"
+                     "INSERT INTO edits VALUES('r','IMG_1.CR3'); INSERT INTO decisions VALUES('r','ss','',''); INSERT INTO descriptions VALUES('r','{\"title\":\"A shop sign\"}');")
+    for note in ("Visible Trademark", "Visible Trademark", "AI Generated Content"):
+        result(db, "ss", "IMG_1.jpg", "rejected", note)
+        assert lessons(db, "source = ?", ["ss"], "Past:") == ("" if note.startswith("AI") else "\n\nPast:\n- Visible Trademark: A shop sign")
     print("ok")
 
 
