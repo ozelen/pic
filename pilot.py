@@ -929,6 +929,7 @@ def daily(db, limit, send):
         fresh = [h for h, in db.execute("""SELECT e.hash FROM edits e JOIN descriptions d ON d.hash = e.hash WHERE d.status = 'approved' AND e.notes = ''
                                            AND NOT EXISTS (SELECT 1 FROM decisions x WHERE x.hash = e.hash AND x.uploaded_at IS NOT NULL) LIMIT ?""", (limit * 2,))]
         if fresh: critique(db, fresh, 2, "")   # never with an empty list: that means "every developed photo"
+        categorize(db)   # older descriptions carry no category, and the portal will not submit without one
         judge(db, ["shutterstock"])
         for h, dec, title in db.execute(f"""SELECT x.hash, x.decision, x.title FROM decisions x JOIN descriptions d ON d.hash = x.hash
                                             WHERE x.service = 'shutterstock' AND x.status = 'pending' AND x.decision != 'reject' AND {AUTO}""").fetchall():
